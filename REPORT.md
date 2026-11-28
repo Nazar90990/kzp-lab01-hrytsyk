@@ -493,10 +493,10 @@ Comparator.comparingDouble(UtilityReading::value)
 | Елемент | Статус | Зміна / перевірка |
 |---|---|---|
 | Гілка `lab-04-java` | Опубліковано на `origin` | Містить рефакторинг `UtilityReportCalculator`, `UtilityStreamQueries`, виправлення `consumptionCost()`, 10 нових тестів, `pom.xml` (`4.0.0`), CI та документацію |
+| GitHub Issue для ЛР4 | Створена: [Issue #15](https://github.com/Nazar90990/kzp-lab01-hrytsyk/issues/15) | Запити Stream API, `Optional`, тести, документація та перевірка CI (`v4.0.0`) |
+| Pull Request `lab-04-java` → `main` | Відкрито: [PR #16](https://github.com/Nazar90990/kzp-lab01-hrytsyk/pull/16) | Містить `Closes #15`, порівняння циклової та потокової реалізацій, результати локальних перевірок і CI |
 | CI run | Успішно, [run #57](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/46192436388) | Усі три ОС (`ubuntu-latest`, `windows-latest`, `macos-latest`) — `success`; завантажено 3 JAR-артефакти (`lab01-jar-ubuntu-latest-build-57`, `lab01-jar-windows-latest-build-57`, `lab01-jar-macos-latest-build-57`) |
-| GitHub Issues для ЛР4 | Очікує створення на GitHub | Запити Stream API, `Optional`, тести, документація та перевірка CI |
-| Pull Request `lab-04-java` → `main` | Очікує створення | [Відкрити Pull Request](https://github.com/Nazar90990/kzp-lab01-hrytsyk/compare/main...lab-04-java?expand=1) із `Closes #N` |
-| Git-тег `v4.0.0` | Створюється після злиття PR | Відповідає версії `4.0.0` у `pom.xml` |
+| Git-тег `v4.0.0` | Створюється після злиття PR #16 | Відповідає версії `4.0.0` у `pom.xml` |
 
 ## 13. Порівняння реалізацій
 
