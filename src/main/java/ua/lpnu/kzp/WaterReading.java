@@ -14,10 +14,4 @@ public final class WaterReading extends UtilityReading {
     public WaterReading(String meter, String date, double value, double tariff) {
         super(meter, date, value, tariff, UtilityKind.WATER);
     }
-
-    /** @return вартість за незмінною формулою value * tariff */
-    @Override
-    public double consumptionCost() {
-        return value() * tariff();
-    }
 }

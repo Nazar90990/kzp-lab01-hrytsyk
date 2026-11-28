@@ -53,12 +53,6 @@ public final class UtilityRecord extends UtilityReading {
         return tariff();
     }
 
-    /** @return вартість за незмінною формулою value * tariff */
-    @Override
-    public double consumptionCost() {
-        return value() * tariff();
-    }
-
     @Override
     public String toString() {
         return String.format(Locale.ROOT, "UtilityRecord{meter='%s', date='%s', value=%.2f, tariff=%.2f}",

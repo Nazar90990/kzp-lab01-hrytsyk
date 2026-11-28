@@ -81,8 +81,15 @@ public abstract class UtilityReading {
         return kind;
     }
 
-    /** @return вартість споживання цього показника */
-    public abstract double consumptionCost();
+    /**
+     * Обчислює вартість споживання цього показника за базовою формулою {@code value * tariff}.
+     * Підтипи можуть перевизначати цей метод для власних правил тарифікації.
+     *
+     * @return вартість споживання цього показника
+     */
+    public double consumptionCost() {
+        return value * tariff;
+    }
 
     @Override
     public final boolean equals(Object other) {
