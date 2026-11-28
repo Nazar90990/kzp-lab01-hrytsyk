@@ -492,9 +492,10 @@ Comparator.comparingDouble(UtilityReading::value)
 
 | Елемент | Статус | Зміна / перевірка |
 |---|---|---|
-| Гілка `lab-04-java` | Створено локально | Містить рефакторинг `UtilityReportCalculator`, `UtilityStreamQueries`, виправлення `consumptionCost()`, тести, `pom.xml` (`4.0.0`), CI та документацію |
-| GitHub Issues для ЛР4 | Очікує створення на GitHub | Запити Stream API, `Optional`, тести, документація та CI |
-| Pull Request `lab-04-java` → `main` | Очікує публікації та зеленого CI | Потрібно запушити гілку, відкрити PR із `Closes #N` та дочекатися зеленого CI на Ubuntu, Windows і macOS |
+| Гілка `lab-04-java` | Опубліковано на `origin` | Містить рефакторинг `UtilityReportCalculator`, `UtilityStreamQueries`, виправлення `consumptionCost()`, 10 нових тестів, `pom.xml` (`4.0.0`), CI та документацію |
+| CI run | Успішно, [run #57](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/46192436388) | Усі три ОС (`ubuntu-latest`, `windows-latest`, `macos-latest`) — `success`; завантажено 3 JAR-артефакти (`lab01-jar-ubuntu-latest-build-57`, `lab01-jar-windows-latest-build-57`, `lab01-jar-macos-latest-build-57`) |
+| GitHub Issues для ЛР4 | Очікує створення на GitHub | Запити Stream API, `Optional`, тести, документація та перевірка CI |
+| Pull Request `lab-04-java` → `main` | Очікує створення | [Відкрити Pull Request](https://github.com/Nazar90990/kzp-lab01-hrytsyk/compare/main...lab-04-java?expand=1) із `Closes #N` |
 | Git-тег `v4.0.0` | Створюється після злиття PR | Відповідає версії `4.0.0` у `pom.xml` |
 
 ## 13. Порівняння реалізацій
