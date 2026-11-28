@@ -14,10 +14,4 @@ public final class ElectricityReading extends UtilityReading {
     public ElectricityReading(String meter, String date, double value, double tariff) {
         super(meter, date, value, tariff, UtilityKind.ELECTRICITY);
     }
-
-    /** @return вартість за незмінною формулою value * tariff */
-    @Override
-    public double consumptionCost() {
-        return value() * tariff();
-    }
 }
