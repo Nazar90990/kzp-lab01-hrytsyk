@@ -112,3 +112,30 @@ java -jar target\lab01.jar --version
 ```
 
 Проєктна версія — `3.0.0`; стабільне ім'я виконуваного JAR — `lab01.jar`. GitHub Actions налаштований на Ubuntu, Windows і macOS та завантаження JAR-артефакту. Поточний звіт лабораторної №3, включно з локальними результатами й статусом GitHub, наведений у [REPORT.md](REPORT.md).
+
+## Лабораторна робота №4: потокова обробка даних (Stream API)
+
+У лабораторній роботі №4 циклові обчислення замінено чистими декларативними запитами Stream API без зміни зовнішнього формату звіту та попередніх показників варіанта 9.
+
+### Запити Stream API (`UtilityStreamQueries`)
+
+Для поліморфної колекції `List<? extends UtilityReading>` реалізовано незалежні чисті запити (вхідна колекція не мутується, розгалужень за підтипами немає):
+
+- **Фільтрація (`readingsAboveThreshold`)**: `filter(reading -> reading.value() > threshold)` відбирає записи зі споживанням строго понад поріг (стандартний поріг `DEFAULT_CONSUMPTION_THRESHOLD = 40.0`).
+- **Перетворення (`consumptionValues`, `distinctMeters`)**: `map(UtilityReading::value)` витягує список споживань; `map(UtilityReading::meter).distinct().sorted()` формує відсортований список унікальних лічильників.
+- **Групування (`totalConsumptionByMeter`, `totalConsumptionByKindAndMeter`)**: `Collectors.groupingBy(UtilityReading::meter, TreeMap::new, Collectors.summingDouble(UtilityReading::value))` обчислює суму споживання за кожним лічильником зі стабільним порядком ключів; додатково реалізовано дворівневе групування за `UtilityKind` (`EnumMap`) і лічильником (`TreeMap`).
+- **Зведена статистика (`consumptionStatistics`)**: `Collectors.summarizingDouble(UtilityReading::value)` повертає `DoubleSummaryStatistics` (кількість, сума, мінімум, максимум, середнє).
+- **Top-N (`topReadingsByConsumption`)**: складений компаратор `BY_VALUE_DESC_THEN_DATE` (`Comparator.comparingDouble(UtilityReading::value).reversed().thenComparing(UtilityReading::date)`) із `.sorted(...).limit(limit)` (для `N = 5`, `N = 0` повертає порожній список, `N < 0` кидає `IllegalArgumentException`).
+- **Пошук (`findFirstByMeter`)**: `filter(...).findFirst()` повертає `Optional<UtilityReading>` (перший запис у початковому порядку за дублювання ключа або `Optional.empty()` за відсутності).
+
+`UtilityReportCalculator.calculate(...)` переписано на Stream API (`consumptionStatistics` + `mapToDouble(UtilityReading::consumptionCost).sum()`), а спільну реалізацію `consumptionCost()` винесено в базовий клас `UtilityReading`.
+
+### Збірка й перевірка ЛР4
+
+```powershell
+.\mvnw.cmd -B clean verify package
+java -jar target\lab01.jar --version
+java -jar target\lab01.jar --input data\input.csv --output out\report.txt
+```
+
+Проєктна версія — `4.0.0`; стабільне ім'я виконуваного JAR — `lab01.jar`; усі 30 тестів (20 попередніх + 10 нових) і SpotBugs проходять успішно. Детальний звіт і таблиця «цикл → Stream API → результат» наведені у [REPORT.md](REPORT.md).
