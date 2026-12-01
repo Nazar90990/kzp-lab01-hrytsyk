@@ -30,7 +30,8 @@ public final class Main {
                     System.out.printf("lab01 version %s (CI build: %s)%n", BuildVersion.current(), build);
                     yield 0;
                 }
-                case RUN -> new ApplicationController().run(command.input(), command.output());
+                case RUN -> new ApplicationController().run(
+                        command.input(), command.output(), command.exportCsv());
             };
         } catch (IllegalArgumentException exception) {
             System.err.println("Помилка аргументів: %s".formatted(exception.getMessage()));

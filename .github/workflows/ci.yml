@@ -8,6 +8,7 @@ on:
       - lab-02-java
       - lab-03-java
       - lab-04-java
+      - lab-05-java
       - main
 
 jobs:
