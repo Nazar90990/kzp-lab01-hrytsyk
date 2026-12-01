@@ -139,3 +139,26 @@ java -jar target\lab01.jar --input data\input.csv --output out\report.txt
 ```
 
 Проєктна версія — `4.0.0`; стабільне ім'я виконуваного JAR — `lab01.jar`; усі 30 тестів (20 попередніх + 10 нових) і SpotBugs проходять успішно. Детальний звіт і таблиця «цикл → Stream API → результат» наведені у [REPORT.md](REPORT.md).
+
+## Лабораторна робота №5: параметризоване сховище, винятки й CSV-експорт
+
+У лабораторній роботі №5 завершено збереження даних наскрізного Java-застосунку варіанта 9 без зміни попередніх показників і формату контрольного звіту.
+
+### Нові компоненти
+
+- **`Repository<T>`**: типобезпечне сховище без raw types із методами `add(T)` (відхиляє `null`), `all()` (повертає незмінний знімок `List.copyOf`) та `find(Predicate<? super T>)`. `ApplicationController` зберігає зчитані `UtilityReading` у `Repository<UtilityReading>`.
+- **`DataStorageException`**: власний checked-виняток із конструкторами `(String)` та `(String, Throwable)` для збереження першопричини (`IOException`, `NumberFormatException`, `DateTimeParseException`, `IllegalArgumentException`, `IllegalAccessException`) без поглинання помилок.
+- **`@CsvColumn`**: власна анотація з `@Retention(RetentionPolicy.RUNTIME)` і `@Target(ElementType.FIELD)` для опису заголовків CSV-стовпців.
+- **`UtilityReadingRecord`**: плоский незмінний клас запису варіанта 9 (`meter: String`, `date: LocalDate`, `value: double`, `tariff: double`) з інваріантами конструктора, `equals`/`hashCode`, ключем round-trip `meter + date`, фабриками `fromCsv`/`fromFields` та читанням `readCsv(Path)`.
+- **`CsvExporter`**: універсальний рефлексивний експортер без прив'язки до конкретного домену. Збирає поля з `@CsvColumn` (включно з успадкованими), детерміновано сортує їх за `Field::getName`, екранує коми, подвійні лапки й перенесення рядків та записує файл через `Path`/`Files` із `StandardCharsets.UTF_8` і `TRUNCATE_EXISTING`.
+- **`CsvParser`**: документний парсер на основі машини станів, який коректно розбирає поля в лапках, екрановані `""`, багаторядкові поля та роздільники рядків `LF`, `CRLF`, `CR`.
+
+### Збірка й перевірка ЛР5
+
+```powershell
+.\mvnw.cmd -B clean verify package
+java -jar target\lab01.jar --version
+java -jar target\lab01.jar --input data\input.csv --output out\report.txt --export-csv target\utility-readings.csv
+```
+
+Проєктна версія — `5.0.0`; стабільне ім'я виконуваного JAR — `lab01.jar`; усі 43 тести (30 попередніх + 13 нових у `StorageTest`) і SpotBugs проходять успішно. Детальний звіт, повний CSV-приклад, таблиця помилок і результати round-trip наведені у [REPORT.md](REPORT.md).
