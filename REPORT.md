@@ -687,11 +687,11 @@ Comparator.comparingDouble(UtilityReading::value)
 
 | Елемент | Статус | Зміна / перевірка |
 |---|---|---|
-| Гілка `lab-05-java` | Створено від `main` | Містить `Repository<T>`, `DataStorageException`, `@CsvColumn`, `CsvExporter`, `CsvParser`, `UtilityReadingRecord`, інтеграцію в `ApplicationController`, 13 нових тестів у `StorageTest`, `pom.xml` (`5.0.0`), CI та документацію |
-| GitHub Issues для ЛР5 | Потребує створення / зв'язування на GitHub | Розбиття на задачі: `Repository<T>` і виняток, `@CsvColumn` і рефлексивний `CsvExporter`, `CsvParser` і `UtilityReadingRecord`, тести й документація |
-| Pull Request `lab-05-java` → `main` | Потребує створення після push | Містить `Closes #N`, приклад CSV, таблицю помилок, результати round-trip і посилання на зелений CI |
-| GitHub Actions (3 ОС) та JAR-артефакт | Налаштовано в `.github/workflows/ci.yml` | Запускається автоматично на `ubuntu-latest`, `windows-latest`, `macos-latest` і публікує `lab01-jar-<os>-build-<run_number>` |
-| Git-тег `v5.0.0` | Створюється після злиття PR у `main` | Відповідає версії `5.0.0` у `pom.xml` |
+| Гілка `lab-05-java` | Опубліковано на `origin` | Містить `Repository<T>`, `DataStorageException`, `@CsvColumn`, `CsvExporter`, `CsvParser`, `UtilityReadingRecord`, інтеграцію в `ApplicationController`, 13 нових тестів у `StorageTest`, `pom.xml` (`5.0.0`), CI та документацію |
+| GitHub Issue для ЛР5 | Створено: [Issue #17](https://github.com/Nazar90990/kzp-lab01-hrytsyk/issues/17) | `Repository<T>`, `@CsvColumn`, рефлексивний CSV-експорт/імпорт, `DataStorageException`, тести та документація (`v5.0.0`) |
+| Pull Request `lab-05-java` → `main` | Відкрито: [PR #18](https://github.com/Nazar90990/kzp-lab01-hrytsyk/pull/18) | Містить `Closes #17`, приклад CSV, таблицю помилок, результати round-trip і посилання на CI |
+| GitHub Actions (3 ОС) та JAR-артефакти | Успішно: [run #65](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/46711864849) | Усі три ОС (`ubuntu-latest`, `windows-latest`, `macos-latest`) — `success`; опубліковано 3 JAR-артефакти (`lab01-jar-ubuntu-latest-build-65`, `lab01-jar-windows-latest-build-65`, `lab01-jar-macos-latest-build-65`) |
+| Git-тег `v5.0.0` | Створюється після злиття PR #18 у `main` | Відповідає версії `5.0.0` у `pom.xml` |
 
 ## 14. Порівняння стану
 
