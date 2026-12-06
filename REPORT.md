@@ -1095,18 +1095,21 @@ src/kzp_lab07/
 - CLI успішний сценарій: `.venv-wheel\Scripts\kzp-lab07.exe --version` → `kzp-lab07 7.0.0`; `.venv-wheel\Scripts\python.exe -m kzp_lab07.cli data\utility_readings.csv reports\wheel-summary-lab07.txt` → код `0`, посимвольний збіг із ЛР6.
 - CLI помилковий сценарій: `.venv-wheel\Scripts\kzp-lab07.exe data\input.csv reports\broken-summary.txt` → код `2`, повідомлення `Помилка даних: Некоректний заголовок CSV (...)` у `stderr` без traceback.
 
-Workflow GitHub Actions (`.github/workflows/python-ci.yml`) налаштовано на матрицю `ubuntu-latest`, `windows-latest`, `macos-latest` (Python 3.12): виконує `pytest`, `ruff check .`, `ruff format --check .`, `python -m build --wheel`, перевіряє встановлення wheel у `.venv-wheel`, еквівалентність звітів ЛР6/ЛР7 та помилковий код CLI `2`, і публікує артефакт `kzp-data-report-${{ matrix.os }}`. Версію в `pyproject.toml` і `kzp_lab07.__version__` оновлено до `7.0.0`, створено Git-тег `v7.0.0`.
+Workflow GitHub Actions (`.github/workflows/python-ci.yml`) налаштовано на матрицю `ubuntu-latest`, `windows-latest`, `macos-latest` (Python 3.12): виконує `pytest`, `ruff check .`, `ruff format --check .`, `python -m build --wheel`, перевіряє встановлення wheel у `.venv-wheel`, еквівалентність звітів ЛР6/ЛР7 та помилковий код CLI `2`, і публікує артефакт `kzp-data-report-${{ matrix.os }}`.
+
+- **Зелений запуск `Python CI` (3 ОС):** [run #12 (`47687532422`)](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/47687532422) — `ubuntu-latest` (`success`), `windows-latest` (`success`), `macos-latest` (`success`).
+- **Опубліковані wheel-артефакти (`dist/kzp_data_report-7.0.0-py3-none-any.whl`):** `kzp-data-report-ubuntu-latest`, `kzp-data-report-windows-latest`, `kzp-data-report-macos-latest` ([артефакти run #12](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/47687532422#artifacts)).
+- **Версія та Git-тег:** `7.0.0` у `pyproject.toml` і `kzp_lab07.__version__`, анотований тег `v7.0.0`.
 
 ## 10. GitHub Issues і Pull Request
 
-За домовленістю з умовою виконання створення окремих GitHub Issues та Pull Request не вимагалося; зміни структуровано за тими самими логічними етапами в гілці `lab-07-python` і змерджено в `main` із тегом `v7.0.0`:
-
-| Етап | Зміна | Перевірка |
+| Елемент | Статус | Зміна / перевірка |
 |---|---|---|
-| Модель та інваріанти | `src/kzp_lab07/models.py`, `errors.py` (`Reading`, `ElectricityReading`, `WaterReading`, `BillableReading`, `ReportSummary`) | `tests/test_lab07_models.py` (5 passed) |
-| Завантаження та фабрика | `src/kzp_lab07/loader.py` (`build_reading`, `load_readings`) | `tests/test_lab07_loader.py` (5 passed) |
-| Поліморфний аналіз і звіт | `src/kzp_lab07/analysis.py`, `reporting.py` (`ReportWriter`), `cli.py` | `tests/test_lab07_analysis.py`, `test_lab07_reporting.py`, `test_lab07_cli.py` (10 passed) |
-| Пакетування, CI і документація | `pyproject.toml` (`7.0.0`), `.github/workflows/python-ci.yml`, `README.md`, `REPORT.md` | `pytest` (47 passed), `ruff`, wheel у `.venv-wheel`, тег `v7.0.0` |
+| Гілка `lab-07-python` | Опубліковано на `origin` | Пакет `kzp_lab07` (`v7.0.0`), 20 нових тестів (47 разом), `pyproject.toml`, `python-ci.yml`, `README.md`, `REPORT.md` |
+| GitHub Issue для ЛР7 | Створено: [Issue #21](https://github.com/Nazar90990/kzp-lab01-hrytsyk/issues/21) | Реалізація об'єктної моделі `Reading`/`ElectricityReading`/`WaterReading`, `BillableReading`, `ReportSummary`, `ReportWriter`, тестів, CI та звіту |
+| Pull Request `lab-07-python` → `main` | Відкрито: [PR #22](https://github.com/Nazar90990/kzp-lab01-hrytsyk/pull/22) | Містить `Closes #21`, порівняння звітів ЛР6/ЛР7 та результати перевірок `pytest`, `ruff`, wheel і CI |
+| GitHub Actions (`Python CI`, 3 ОС) | Успішно: [run #12](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/47687532422) | `ubuntu-latest`, `windows-latest`, `macos-latest` — `success`; опубліковано 3 wheel-артефакти |
+| Git-тег `v7.0.0` | Опубліковано на `origin` | Відповідає версії `7.0.0` у `pyproject.toml` та `kzp_lab07.__version__` |
 
 ## 11. Академічна доброчесність
 
