@@ -4,3 +4,15 @@ target/
 .vscode/
 *.class
 docs/*.docx
+
+# Python virtual environments, build artifacts, caches and local reports
+.venv/
+.venv-*/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+reports/

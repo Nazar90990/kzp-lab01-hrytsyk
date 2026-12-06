@@ -162,3 +162,47 @@ java -jar target\lab01.jar --input data\input.csv --output out\report.txt --expo
 ```
 
 Проєктна версія — `5.0.0`; стабільне ім'я виконуваного JAR — `lab01.jar`; усі 43 тести (30 попередніх + 13 нових у `StorageTest`) і SpotBugs проходять успішно. Детальний звіт, повний CSV-приклад, таблиця помилок і результати round-trip наведені у [REPORT.md](REPORT.md).
+
+
+## Лабораторна робота №6: обробка даних засобами Python
+
+У лабораторній роботі №6 створено модульний Python-пакет `kzp_lab06` (`kzp-data-report`, версія `6.0.0`) для варіанта 9 («Комунальні показники»). Програма читає UTF-8 CSV через `csv.DictReader`, перетворює поля на типізовані значення, виконує відбір, агрегування та формує детермінований текстовий звіт без зміни вхідного файлу.
+
+### Структура модулів (`src/kzp_lab06/`)
+
+- `__init__.py` — публічний API та версія пакета (`6.0.0`);
+- `errors.py` — власний виняток `DataError(ValueError)`;
+- `loader.py` — читання UTF-8 CSV (`newline=""`), перевірка заголовка `meter,date,value,tariff`, нормалізація полів і валідація з номером рядка та `raise ... from`;
+- `analysis.py` — відбір `value > threshold` (типово `threshold = 20.0`), множина унікальних лічильників, словник сум за лічильниками, вартість споживання, найбільший показник та функція `make_summary(records, *metrics, threshold=20.0, **labels)`;
+- `reporting.py` — детерміноване форматування (`format_report`) і запис UTF-8 файлу через `with` та `Path.open` (`write_report`);
+- `cli.py` — інтерфейс командного рядка `kzp-lab06` / `python -m kzp_lab06.cli` (код `0` при успіху, код `2` і повідомлення UTF-8 у `stderr` при `DataError`).
+
+### Формат вхідного CSV (`data/utility_readings.csv`)
+
+Кодування UTF-8, роздільник `,`, обов'язковий заголовок `meter,date,value,tariff` (дата ISO `YYYY-MM-DD`, `value` та `tariff` — скінченні невід'ємні числа). Підтримуються поля з комою в лапках (наприклад, `"Електроенергія, день"`).
+
+### Налаштування, перевірка й запуск
+
+```powershell
+# Створення віртуального середовища і встановлення залежностей (Windows PowerShell)
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -e ".[dev]"
+
+# Тести, лінтер і перевірка форматування
+.venv\Scripts\python.exe -m pytest -v
+.venv\Scripts\ruff.exe check .
+.venv\Scripts\ruff.exe format --check .
+
+# Запуск CLI (через модуль або встановлений скрипт)
+.venv\Scripts\python.exe -m kzp_lab06.cli data\utility_readings.csv reports\summary.txt
+.venv\Scripts\kzp-lab06.exe data\utility_readings.csv reports\summary.txt --threshold 20.0
+.venv\Scripts\kzp-lab06.exe --version
+
+# Збірка wheel та перевірка встановлення у чисте середовище без dev-залежностей
+.venv\Scripts\python.exe -m build
+python -m venv .venv-wheel
+.venv-wheel\Scripts\python.exe -m pip install --no-deps dist\kzp_data_report-6.0.0-py3-none-any.whl
+.venv-wheel\Scripts\python.exe -m kzp_lab06.cli data\utility_readings.csv reports\wheel-summary.txt
+```
+
+У macOS та Ubuntu замість `.venv\Scripts\python.exe` використовується `.venv/bin/python`. Workflow GitHub Actions (`Python CI`) запускає `pytest`, `ruff check`, `ruff format --check`, збірку wheel, перевірку CLI в окремому середовищі та публікацію `dist/*.whl` на `ubuntu-latest`, `windows-latest` і `macos-latest`. Детальний звіт наведений у [REPORT.md](REPORT.md).
