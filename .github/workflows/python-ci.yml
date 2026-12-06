@@ -55,6 +55,8 @@ jobs:
       - name: Verify wheel installation and CLI on Windows
         if: runner.os == 'Windows'
         shell: pwsh
+        env:
+          PYTHONUTF8: "1"
         run: |
           python -m venv .venv-wheel
           $wheel = (Get-ChildItem dist\*.whl | Select-Object -First 1).FullName
@@ -62,7 +64,7 @@ jobs:
           .venv-wheel\Scripts\kzp-lab06.exe --version
           .venv-wheel\Scripts\python.exe -m kzp_lab06.cli data\utility_readings.csv reports\wheel-summary.txt
           Get-Content -Encoding UTF8 reports\wheel-summary.txt
-          .venv-wheel\Scripts\python.exe -c "import subprocess; r = subprocess.run([r'.venv-wheel\Scripts\kzp-lab06.exe', r'data\input.csv', r'reports\broken-summary.txt'], capture_output=True, text=True, encoding='utf-8'); print(r.stderr.strip()); assert r.returncode == 2, f'Expected 2, got {r.returncode}'"
+          .venv-wheel\Scripts\python.exe -c "import subprocess, sys; sys.stdout.reconfigure(encoding='utf-8'); r = subprocess.run([r'.venv-wheel\Scripts\kzp-lab06.exe', r'data\input.csv', r'reports\broken-summary.txt'], capture_output=True, text=True, encoding='utf-8'); print(r.stderr.strip()); assert r.returncode == 2, f'Expected 2, got {r.returncode}'"
 
       - name: Upload wheel
         uses: actions/upload-artifact@v4
