@@ -904,16 +904,19 @@ Workflow `.github/workflows/python-ci.yml` (`Python CI`) запускаєтьс�
 
 Попередній workflow `Java CI` (`.github/workflows/ci.yml`) збережено без змін.
 
-- **Статус CI і посилання на артефакти:** буде оновлено після публікації гілки `lab-06-python` та завершення запуску GitHub Actions.
+- **Зелений запуск `Python CI` (3 ОС):** [run #5 (`47682407501`)](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/47682407501) — `ubuntu-latest` (`success`), `windows-latest` (`success`), `macos-latest` (`success`).
+- **Опубліковані wheel-артефакти (`dist/kzp_data_report-6.0.0-py3-none-any.whl`):** `kzp-data-report-ubuntu-latest`, `kzp-data-report-windows-latest`, `kzp-data-report-macos-latest` (доступні на сторінці [run #5](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/47682407501#artifacts)).
+- **Сумісність попередніх робіт (`Java CI`):** [run #74 (`47682407520`)](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/47682407520) — `success` на всіх трьох ОС.
 
 ## 13. GitHub Issues і Pull Request
 
 | Елемент | Статус | Зміна / перевірка |
 |---|---|---|
-| Гілка `lab-06-python` | У розробці | Пакет `kzp_lab06` (`v6.0.0`), `pyproject.toml`, `data/utility_readings.csv`, 27 тестів, `python-ci.yml`, `README.md`, `REPORT.md` |
-| GitHub Issue для ЛР6 | Очікує публікації | Посилання буде додано після створення Issue |
-| Pull Request `lab-06-python` → `main` | Очікує публікації | Посилання та `Closes #N` будуть додані після відкриття PR |
-| Git-тег `v6.0.0` | Очікує злиття | Відповідає версії `6.0.0` у `pyproject.toml` та `kzp_lab06.__version__` |
+| Гілка `lab-06-python` | Опубліковано на `origin` | Пакет `kzp_lab06` (`v6.0.0`), `pyproject.toml`, `data/utility_readings.csv`, 27 тестів, `python-ci.yml`, `README.md`, `REPORT.md` |
+| GitHub Issue для ЛР6 | Створено: [Issue #19](https://github.com/Nazar90990/kzp-lab01-hrytsyk/issues/19) | Реалізація пакета `kzp_lab06`, CSV-даних, тестів, `ruff`, `wheel`, `Python CI` та звіту (`v6.0.0`) |
+| Pull Request `lab-06-python` → `main` | Відкрито: [PR #20](https://github.com/Nazar90990/kzp-lab01-hrytsyk/pull/20) | Містить `Closes #19`, приклад вихідного звіту, результати `pytest`/`ruff`/wheel та перевірки CI |
+| GitHub Actions (`Python CI`, 3 ОС) | Успішно: [run #5](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/47682407501) | `ubuntu-latest`, `windows-latest`, `macos-latest` — `success`; опубліковано 3 wheel-артефакти |
+| Git-тег `v6.0.0` | Опубліковано на `origin` | Відповідає версії `6.0.0` у `pyproject.toml` та `kzp_lab06.__version__` |
 
 ## 14. Академічна доброчесність
 
