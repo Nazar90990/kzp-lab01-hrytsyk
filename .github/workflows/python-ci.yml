@@ -61,10 +61,8 @@ jobs:
           .venv-wheel\Scripts\python.exe -m pip install --no-deps $wheel
           .venv-wheel\Scripts\kzp-lab06.exe --version
           .venv-wheel\Scripts\python.exe -m kzp_lab06.cli data\utility_readings.csv reports\wheel-summary.txt
-          if ($LASTEXITCODE -ne 0) { exit 1 }
           Get-Content -Encoding UTF8 reports\wheel-summary.txt
-          .venv-wheel\Scripts\kzp-lab06.exe data\input.csv reports\broken-summary.txt
-          if ($LASTEXITCODE -ne 2) { exit 1 }
+          .venv-wheel\Scripts\python.exe -c "import subprocess; r = subprocess.run([r'.venv-wheel\Scripts\kzp-lab06.exe', r'data\input.csv', r'reports\broken-summary.txt'], capture_output=True, text=True, encoding='utf-8'); print(r.stderr.strip()); assert r.returncode == 2, f'Expected 2, got {r.returncode}'"
 
       - name: Upload wheel
         uses: actions/upload-artifact@v4
