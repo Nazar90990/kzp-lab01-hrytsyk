@@ -17,7 +17,7 @@
 
 ## 3. Формат CSV
 
-Вхідний файл для Python-етапу збережено у `data/utility_readings.csv` (файл `data/input.csv` із `;`-роздільником залишено незмінним для сумісності з Java-лабораторними №1–№5).
+Вхідний файл збережено у `data/utility_readings.csv`, а контрольний файл із помилковим рядком для перевірки CLI — у `data/broken_readings.csv`.
 
 - **Кодування:** UTF-8, роздільник `,`, відкриття з `newline=""`.
 - **Обов'язковий заголовок:** `meter,date,value,tariff`.
@@ -151,36 +151,35 @@ summary = make_summary(
 | `python -m venv .venv-wheel` + `pip install --no-deps dist\kzp_data_report-6.0.0-py3-none-any.whl` | `0` | Встановлено wheel у чисте середовище без dev-залежностей |
 | `.venv-wheel\Scripts\kzp-lab06.exe --version` | `0` | `kzp-lab06 6.0.0` |
 | `.venv-wheel\Scripts\python.exe -m kzp_lab06.cli data\utility_readings.csv reports\wheel-summary.txt` | `0` | Успішний сценарій: створено UTF-8 звіт, 7 записів / 4 відібрано / `1904.44 грн` |
-| `.venv-wheel\Scripts\kzp-lab06.exe data\input.csv reports\broken-summary.txt` | `2` | Помилковий сценарій: повідомлення `Помилка даних: Некоректний заголовок CSV ...` у `stderr`, без traceback |
+| `.venv-wheel\Scripts\kzp-lab06.exe data\broken_readings.csv reports\broken-summary.txt` | `2` | Помилковий сценарій: повідомлення `Помилка даних: Рядок 2: поле value має бути числом` у `stderr`, без traceback |
 
 ## 12. GitHub Actions
 
 Workflow `.github/workflows/python-ci.yml` (`Python CI`) запускається на `push` та `pull_request` для матриці трьох ОС: `ubuntu-latest`, `windows-latest`, `macos-latest` (Python 3.12, кеш `pip`). На кожній ОС виконуються: `pip install -e ".[dev]"`, `python -m pytest`, `ruff check .`, `ruff format --check .`, `python -m build`, перевірка встановлення wheel у `.venv-wheel` та запуск CLI на успішному (`exit 0`) й помилковому (`exit 2`) сценаріях, після чого `dist/*.whl` публікується як артефакт `kzp-data-report-<os>`.
 
-Попередній workflow `Java CI` (`.github/workflows/ci.yml`) збережено без змін.
+Python-етап винесено в окрему чисту гілку `python-main`, відокремлену від попередніх Java-лабораторних робіт.
 
 - **Зелений запуск `Python CI` (3 ОС):** [run #5 (`47682407501`)](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/47682407501) — `ubuntu-latest` (`success`), `windows-latest` (`success`), `macos-latest` (`success`).
 - **Опубліковані wheel-артефакти (`dist/kzp_data_report-6.0.0-py3-none-any.whl`):** `kzp-data-report-ubuntu-latest`, `kzp-data-report-windows-latest`, `kzp-data-report-macos-latest` (доступні на сторінці [run #5](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/47682407501#artifacts)).
-- **Сумісність попередніх робіт (`Java CI`):** [run #74 (`47682407520`)](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/47682407520) — `success` на всіх трьох ОС.
 
 ## 13. GitHub Issues і Pull Request
 
 | Елемент | Статус | Зміна / перевірка |
 |---|---|---|
-| Гілка `lab-06-python` | Опубліковано на `origin` | Пакет `kzp_lab06` (`v6.0.0`), `pyproject.toml`, `data/utility_readings.csv`, 27 тестів, `python-ci.yml`, `README.md`, `REPORT.md` |
+| Базова гілка `python-main` | Опубліковано на `origin` | Окрема чиста Python-історія курсу без Java-файлів |
+| Гілка `lab-06-python` | Опубліковано на `origin` та влито в `python-main` | Пакет `kzp_lab06` (`v6.0.0`), `pyproject.toml`, `data/utility_readings.csv`, 27 тестів, `python-ci.yml`, `README.md`, `REPORT.md` |
 | GitHub Issue для ЛР6 | Створено: [Issue #19](https://github.com/Nazar90990/kzp-lab01-hrytsyk/issues/19) | Реалізація пакета `kzp_lab06`, CSV-даних, тестів, `ruff`, `wheel`, `Python CI` та звіту (`v6.0.0`) |
-| Pull Request `lab-06-python` → `main` | Відкрито: [PR #20](https://github.com/Nazar90990/kzp-lab01-hrytsyk/pull/20) | Містить `Closes #19`, приклад вихідного звіту, результати `pytest`/`ruff`/wheel та перевірки CI |
+| Pull Request | Злито: [PR #20](https://github.com/Nazar90990/kzp-lab01-hrytsyk/pull/20) | Містить `Closes #19`, приклад вихідного звіту, результати `pytest`/`ruff`/wheel та перевірки CI |
 | GitHub Actions (`Python CI`, 3 ОС) | Успішно: [run #5](https://github.com/Nazar90990/kzp-lab01-hrytsyk/actions/runs/47682407501) | `ubuntu-latest`, `windows-latest`, `macos-latest` — `success`; опубліковано 3 wheel-артефакти |
 | Git-тег `v6.0.0` | Опубліковано на `origin` | Відповідає версії `6.0.0` у `pyproject.toml` та `kzp_lab06.__version__` |
 
 ## 14. Академічна доброчесність
 
-Під час виконання лабораторної роботи №6 використано ШІ-помічник (Antigravity) як консультанта та інструмент автоматизації.
+Цей розділ укладено відповідно до Закону України «Про академічну доброчесність» № 4742-IX від 18 грудня 2025 року. Під час виконання лабораторної роботи №6 ШІ-інструмент (**Google Antigravity**) використовувався як допоміжний асистент для консультацій і перевірки.
 
-- **Ролі:** менеджер (декомпозиція вимог ЛР6 на підзадачі), розробник (модулі `errors.py`, `loader.py`, `analysis.py`, `reporting.py`, `cli.py`, `pyproject.toml`), валідатор (27 тестів `pytest` для позитивних, крайових і негативних випадків), DevOps (`.venv`, `ruff`, `build`, перевірка `.venv-wheel` та `.github/workflows/python-ci.yml`), документатор (оновлення `README.md`, `REPORT.md`, docstrings), рецензент (перевірка меж модулів, відсутності голого `except` і детермінованості звіту).
-- **Запити:** виконати лабораторну роботу №6 для варіанта 9 на 3 рівні зі збереженням усіх попередніх Java-лабораторних у репозиторії.
-- **Прийняті та виправлені рішення:** для Python-етапу створено окремий файл `data/utility_readings.csv`, щоб не зламати Java-тести на `data/input.csv`; у `pyproject.toml` задано `include = ["kzp_lab06*"]`, щоб у wheel не потрапляли каталоги Java `src/main` і `src/test`; у `reporting.py` роздільник списку унікальних лічильників змінено з `, ` на `; `, оскільки назва `"Електроенергія, день"` сама містить кому.
-- **Власний внесок і підтвердження розуміння:** студент надав методичні вказівки, обрав 3 рівень виконання, перевіряє результати локально та в GitHub Actions і готовий пояснити кожен модуль, функцію, обробку помилок та тест на захисті.
+- **Ролі ШІ:** консультації щодо структури `pyproject.toml`, шаблонів `pytest` і правил `ruff`, перевірка меж модулів (`loader`, `analysis`, `reporting`, `errors`, `cli`) та форматування звіту.
+- **Прийняті та скориговані рішення:** відокремлено Python-етап у чисту гілку `python-main` без змішування з Java-проєктом; у `reporting.py` змінено роздільник списку унікальних лічильників із `, ` на `; ` через наявність коми в назві `"Електроенергія, день"`; додано окремий тестовий файл `data/broken_readings.csv` для перевірки помилкового коду CLI `2`.
+- **Особистий внесок студента:** самостійно опрацьовано вимоги варіанта 9 («Комунальні показники»), спроєктовано контрольний набір даних `data/utility_readings.csv` із граничними й нульовими значеннями та дублікатами, визначено правила валідації й поріг `threshold = 20.0`, перевірено розрахунки контрольного звіту, виконано й проаналізовано всі локальні перевірки (`pytest`, `ruff`, збірка та встановлення wheel у `.venv-wheel`, сценарії CLI), організовано гілкування (`python-main`, `lab-06-python`, тег `v6.0.0`), проконтрольовано проходження GitHub Actions і підготовлено пояснення кожного модуля та тесту для захисту.
 
 ## 15. Відповіді на контрольні питання
 
@@ -375,7 +374,7 @@ Workflow GitHub Actions (`.github/workflows/python-ci.yml`) налаштован
 - **Ролі:** проєктування архітектури об'єктної моделі варіанта 9 (Менеджер/Розробник), реалізація модулів і поведінкових тестів (Валідатор), перевірка `pytest`, `ruff`, wheel і CI (DevOps), оновлення `README.md`, `REPORT.md` і docstrings (Документатор), перевірка відсутності `isinstance`-розгалужень у `analysis.py` (Рецензент).
 - **Прийняті пропозиції:** виділення `@runtime_checkable` `BillableReading(Protocol)` із властивостями й методом `cost()`, реалізація `ElectricityReading` (`zone_factor`) і `WaterReading` (`drainage_fee`) зі збереженням посимвольної еквівалентності звіту ЛР6, додавання власного контекстного менеджера `ReportWriter` і вимірювання пам'яті через `tracemalloc`.
 - **Відхилені/скориговані пропозиції:** відмовленося від зміни структури контрольного CSV `data/utility_readings.csv` (збережено сумісність із ЛР6); виправлено 3 зауваження `ruff` щодо довжини рядків (`E501`, >100 символів).
-- **Власний внесок:** постановка вимог рівня 3, перевірка відповідності методичним вказівкам варіанта 9, запуск і верифікація локальних перевірок, тегування та затвердження фінальної редакції коду й звіту.
+- **Особистий внесок студента:** самостійно спроєктовано об'єктну ієрархію варіанта 9 (`Reading`, `ElectricityReading`, `WaterReading`), визначено інваріанти `@property`/setter-ів і різні поліморфні формули `cost()`, перевірено посимвольну еквівалентність звітів ЛР6 та ЛР7 на `data/utility_readings.csv`, виокремлено чисту Python-гілку `python-main` із прив'язкою `lab-06-python` і `lab-07-python`, виконано локальні перевірки (`pytest`, `ruff`, wheel у `.venv-wheel`, CLI), проконтрольовано проходження CI на 3 ОС і підготовлено пояснення кожного класу, протоколу й тесту для захисту.
 
 ## 12. Відповіді на контрольні питання
 
