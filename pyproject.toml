@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kzp-data-report"
-version = "6.0.0"
-description = "CSV utility readings report for KZP Lab 6 (Variant 9)"
+version = "7.0.0"
+description = "Object-oriented CSV utility readings report for KZP Lab 7 (Variant 9)"
 readme = "README.md"
 requires-python = ">=3.11"
 
@@ -18,10 +18,11 @@ dev = [
 
 [project.scripts]
 kzp-lab06 = "kzp_lab06.cli:main"
+kzp-lab07 = "kzp_lab07.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["kzp_lab06*"]
+include = ["kzp_lab06*", "kzp_lab07*"]
 
 [tool.pytest.ini_options]
 addopts = "-q"

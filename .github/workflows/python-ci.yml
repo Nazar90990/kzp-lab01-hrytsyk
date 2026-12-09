@@ -35,7 +35,7 @@ jobs:
         run: ruff format --check .
 
       - name: Build wheel
-        run: python -m build
+        run: python -m build --wheel
 
       - name: Verify wheel installation and CLI on Unix
         if: runner.os != 'Windows'
@@ -43,11 +43,13 @@ jobs:
         run: |
           python -m venv .venv-wheel
           .venv-wheel/bin/python -m pip install --no-deps dist/*.whl
-          .venv-wheel/bin/kzp-lab06 --version
-          .venv-wheel/bin/python -m kzp_lab06.cli data/utility_readings.csv reports/wheel-summary.txt
-          cat reports/wheel-summary.txt
+          .venv-wheel/bin/kzp-lab07 --version
+          .venv-wheel/bin/python -m kzp_lab07.cli data/utility_readings.csv reports/wheel-summary-lab07.txt
+          cat reports/wheel-summary-lab07.txt
+          .venv-wheel/bin/python -m kzp_lab06.cli data/utility_readings.csv reports/wheel-summary-lab06.txt
+          diff -u reports/wheel-summary-lab06.txt reports/wheel-summary-lab07.txt
           set +e
-          .venv-wheel/bin/kzp-lab06 data/broken_readings.csv reports/broken-summary.txt
+          .venv-wheel/bin/kzp-lab07 data/broken_readings.csv reports/broken-summary.txt
           code=$?
           set -e
           test "$code" -eq 2
@@ -61,10 +63,12 @@ jobs:
           python -m venv .venv-wheel
           $wheel = (Get-ChildItem dist\*.whl | Select-Object -First 1).FullName
           .venv-wheel\Scripts\python.exe -m pip install --no-deps $wheel
-          .venv-wheel\Scripts\kzp-lab06.exe --version
-          .venv-wheel\Scripts\python.exe -m kzp_lab06.cli data\utility_readings.csv reports\wheel-summary.txt
-          Get-Content -Encoding UTF8 reports\wheel-summary.txt
-          .venv-wheel\Scripts\python.exe -c "import subprocess, sys; sys.stdout.reconfigure(encoding='utf-8'); r = subprocess.run([r'.venv-wheel\Scripts\kzp-lab06.exe', r'data\broken_readings.csv', r'reports\broken-summary.txt'], capture_output=True, text=True, encoding='utf-8'); print(r.stderr.strip()); assert r.returncode == 2, f'Expected 2, got {r.returncode}'"
+          .venv-wheel\Scripts\kzp-lab07.exe --version
+          .venv-wheel\Scripts\python.exe -m kzp_lab07.cli data\utility_readings.csv reports\wheel-summary-lab07.txt
+          Get-Content -Encoding UTF8 reports\wheel-summary-lab07.txt
+          .venv-wheel\Scripts\python.exe -m kzp_lab06.cli data\utility_readings.csv reports\wheel-summary-lab06.txt
+          .venv-wheel\Scripts\python.exe -c "from pathlib import Path; assert Path(r'reports\wheel-summary-lab06.txt').read_text(encoding='utf-8') == Path(r'reports\wheel-summary-lab07.txt').read_text(encoding='utf-8')"
+          .venv-wheel\Scripts\python.exe -c "import subprocess, sys; sys.stdout.reconfigure(encoding='utf-8'); r = subprocess.run([r'.venv-wheel\Scripts\kzp-lab07.exe', r'data\broken_readings.csv', r'reports\broken-summary.txt'], capture_output=True, text=True, encoding='utf-8'); print(r.stderr.strip()); assert r.returncode == 2, f'Expected 2, got {r.returncode}'"
 
       - name: Upload wheel
         uses: actions/upload-artifact@v4
